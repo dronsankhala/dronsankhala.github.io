@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ✏️ CHANGE: your name (shows in the browser tab) -->
+    <title>Your Name</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /* ✏️ THEME COLOURS — change these codes to recolour the whole site */
+        tailwind.config = { theme: { extend: { colors: {
+            alabaster: '#F8F9FA',   /* background (60%) */
+            navy:      '#0F2C59',   /* primary brand — Oxford Navy (30%) */
+            gold:      '#D4A373',   /* accent — Academic Gold (10%). Crimson option: '#990000' */
+            golddeep:  '#9A6A3A',   /* deeper gold for small text, so it stays readable */
+            charcoal:  '#1E293B'    /* body text */
+        } } } };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Font: Source Serif Pro (same as the original website) -->
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <style>
+        /* THEME: Oxford Navy + Academic Gold, font Source Serif Pro (same as the original) */
+        body { font-family: 'Source Serif Pro', serif; }
+        h1, h2, h3 { font-family: 'Source Serif Pro', serif; font-weight: 700; }
+
+        /* Experience timeline line + dots */
+        .timeline-item::before {
+            content: ''; position: absolute; left: -1.25rem; top: 0.25rem; bottom: -3rem;
+            width: 2px; background-color: #E9D8C4;
+        }
+        .timeline-item:last-child::before { display: none; }
+        .timeline-dot {
+            position: absolute; left: calc(-1.25rem - 0.4375rem + 1px); top: 0.25rem;
+            height: 0.875rem; width: 0.875rem; background-color: white;
+            border: 2px solid #D4A373; border-radius: 9999px; z-index: 10;
+        }
+
+        /* White cards */
+        .glass-panel {
+            background: #FFFFFF;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 24px 0 rgba(15,44,89,0.06);
+            border: 1px solid #E9ECEF;
+        }
+
+        /* Highlight for the section you are currently reading */
+        .nav-link.active { background: rgba(15,44,89,0.06); }
+        .nav-link.active .nav-icon-wrap svg { color: #D4A373; }
+        .nav-link.active span { color: #0F2C59; }
+
+        /* Gold line under each heading */
+        .section-heading { display: inline-block; position: relative; padding-bottom: 0.5rem; }
+        .section-heading::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 2.5rem; height: 3px;
+            background: #D4A373; border-radius: 9999px;
+        }
+
+        /* Conference / venue badge */
+        .venue-badge {
+            display: inline-block; padding: 0.15rem 0.65rem; border-radius: 9999px;
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+            background: #F7EFE6; color: #0F2C59; border: 1px solid #E9D8C4;
+        }
+
+        /* Research-interest chips */
+        .tag-chip {
+            display: inline-block; padding: 0.2rem 0.75rem; border-radius: 9999px;
+            font-size: 0.8rem; font-weight: 500;
+            background: rgba(15,44,89,0.06); color: #0F2C59; border: 1px solid rgba(15,44,89,0.15);
+        }
+
+        /* Side-nav labels */
+        .nav-label { font-size: 0.6rem; font-weight: 600; color: #64748b; letter-spacing: 0.03em; text-transform: uppercase; }
+    </style>
+</head>
+<body class="bg-alabaster text-charcoal">
+
+    <!-- ================= HEADER ================= -->
+    <header id="page-header">
+        <!-- ✏️ CHANGE: banner picture → replace images/sample-banner.jpg with your own wide photo -->
+        <div class="bg-cover bg-center" style="background-image: url('images/sample-banner.jpg'); height: 22rem;"></div>
+
+        <div class="bg-navy py-6 border-b-4 border-gold">
+            <div class="container mx-auto px-6">
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl md:text-5xl text-white">Your Name</h1>
+                    <p class="mt-1 text-xl md:text-2xl text-gold font-semibold">Ph.D. Student &mdash; Your University, City</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MOBILE HEADER & MENU ================= -->
+    <div class="md:hidden">
+        <header class="fixed top-0 left-0 right-0 z-50 bg-navy text-white shadow-md">
+            <div class="container mx-auto px-6 flex justify-between items-center h-16">
+                <p class="text-xl font-bold text-white">Your Name</p>
+                <button id="mobile-menu-button" aria-label="Open menu">
+                    <i data-lucide="menu" class="h-8 w-8"></i>
+                </button>
+            </div>
+        </header>
+        <div id="mobile-menu" class="hidden fixed inset-0 bg-navy text-white z-40 flex flex-col items-center justify-center space-y-8">
+            <button id="close-menu-button" class="absolute top-6 right-6" aria-label="Close menu">
+                <i data-lucide="x" class="h-10 w-10"></i>
+            </button>
+            <a href="#about"        class="nav-link text-3xl font-bold text-white hover:text-gold">About</a>
+            <a href="#publications" class="nav-link text-3xl font-bold text-white hover:text-gold">Publications</a>
+            <a href="#arxiv"        class="nav-link text-3xl font-bold text-white hover:text-gold">arXiv</a>
+            <a href="#experience"   class="nav-link text-3xl font-bold text-white hover:text-gold">Experience</a>
+            <a href="#education"    class="nav-link text-3xl font-bold text-white hover:text-gold">Education</a>
+            <a href="#awards"       class="nav-link text-3xl font-bold text-white hover:text-gold">Awards</a>
+            <a href="#service"      class="nav-link text-3xl font-bold text-white hover:text-gold">Service</a>
+            <a href="#photos"       class="nav-link text-3xl font-bold text-white hover:text-gold">Photos</a>
+        </div>
+    </div>
+
+    <!-- ================= MAIN CONTENT + SIDE NAV ================= -->
+    <div class="container mx-auto px-6">
+        <div class="flex flex-row-reverse md:gap-12">
+
+            <!-- Desktop side navigation (icons on the right) -->
+            <aside class="hidden md:block w-20 flex-shrink-0">
+                <nav class="sticky top-24">
+                    <div class="glass-panel py-3 px-2 flex flex-col items-center space-y-1">
+                        <a href="#about" class="nav-link group flex flex-col items-center gap-1 w-full px-1 py-2 rounded-xl hover:bg-white/60 transition-all duration-200">
+                            <div class="nav-icon-wrap w-8 h-8 flex items-center justify-center"><i data-lucide="user-round" class="w-5 h-5 text-slate-500 group-hover:text-gold transition-colors duration-200"></i></div>
+                            <span class="nav-label text-center leading-tight">About</span>
+                        </a>
+                        <a href="#publications" class="nav-link group flex flex-col items-center gap-1 w-full px-1 py-2 rounded-xl hover:bg-white/60 transition-all duration-200">
+                            <div class="nav-icon-wrap w-8 h-8 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5 text-slate-500 group-hover:text-gold transition-colors duration-200"></i></div>
+                            <span class="nav-label text-center leading-tight">Papers</span>
+                        </a>
+                        <a href="#arxiv" class="nav-link group flex flex-col items-center gap-1 w-full px-1 py-2 rounded-xl hover:bg-white/60 transition-all duration-200">
+                            <div class="nav-icon-wrap w-8 h-8 flex items-center justify-center"><i data-lucide="scroll-text" class="w-5 h-5 text-slate-500 group-hover:text-gold transition-colors duration-200"></i></div>
+                            <span class="nav-label text-center leading-tight">arXiv</span>
+                        </a>
+                        <a href="#experience" class="nav-link group flex flex-col items-center gap-1 w-full px-1 py-2 rounded-xl hover:bg-white/60 transition-all duration-200">
+                            <div class="nav-icon-wrap w-8 h-8 flex items-center justify-center"><i data-lucide="briefcase" class="w-5 h-5 text-slate-500 group-hover:text-gold transition-colors duration-200"></i></div>
+                            <span class="nav-label text-center leading-tight">Exp</span>
+                        </a>
+                        <a href="#education" class="nav-link group flex flex-col items-center gap-1 w-full px-1 py-2 rounded-xl hover:bg-white/60 transition-all duration-200">
+                            <div class="nav-icon-wrap w-8 h-8 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-5 h-5 text-slate-500 group-hover:text-gold transition-colors duration-200"></i></div>
+                            <span class="nav-label text-center leading-tight">Edu</span>
+                        </a>
+                        <a href="#awards" class="nav-link group flex flex-col items-center gap-1 w-full px-1 py-2 rounded-xl hover:bg-white/60 transition-all duration-200">
+                            <div class="nav-icon-wrap w-8 h-8 flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-slate-500 group-hover:text-gold transition-colors duration-200"></i></div>
+                            <span class="nav-label text-center leading-tight">Awards</span>
+                        </a>
+                        <a href="#service" class="nav-link group flex flex-col items-center gap-1 w-full px-1 py-2 rounded-xl hover:bg-white/60 transition-all duration-200">
+                            <div class="nav-icon-wrap w-8 h-8 flex items-center justify-center"><i data-lucide="users-round" class="w-5 h-5 text-slate-500 group-hover:text-gold transition-colors duration-200"></i></div>
+                            <span class="nav-label text-center leading-tight">Service</span>
+                        </a>
+                        <a href="#photos" class="nav-link group flex flex-col items-center gap-1 w-full px-1 py-2 rounded-xl hover:bg-white/60 transition-all duration-200">
+                            <div class="nav-icon-wrap w-8 h-8 flex items-center justify-center"><i data-lucide="sun" class="w-5 h-5 text-slate-500 group-hover:text-gold transition-colors duration-200"></i></div>
+                            <span class="nav-label text-center leading-tight">Photos</span>
+                        </a>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Scrolling content -->
+            <main class="w-full pt-12">
+                <div class="space-y-16">
+
+                    <!-- ================= ABOUT ================= -->
+                    <section id="about">
+                        <div class="glass-panel p-8 md:p-12">
+                            <div class="grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-start">
+                                <aside class="flex flex-col items-center gap-5 md:sticky md:top-28">
+                                    <!-- ✏️ CHANGE: your photo → replace images/sample-profile.jpg -->
+                                    <figure class="w-44 sm:w-52 bg-white p-2.5 pb-8 shadow-xl rotate-[-1.5deg] ring-1 ring-slate-200/80">
+                                        <img src="images/sample-profile.jpg" alt="Photo of Your Name" class="w-full h-auto block">
+                                    </figure>
+                                    <div class="text-center space-y-1">
+                                        <p class="text-lg font-semibold text-navy">Your Name</p>
+                                        <p class="text-sm text-golddeep font-semibold">Ph.D. Student</p>
+                                        <p class="text-sm text-slate-500">Your University, City</p>
+                                    </div>
+                                    <div class="flex flex-col items-stretch gap-2 w-full max-w-[13rem]">
+                                        <!-- ✏️ CHANGE: your LinkedIn link, email address and CV file -->
+                                        <a href="https://www.linkedin.com/in/your-profile/" target="_blank" rel="noopener noreferrer"
+                                           class="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/30 bg-white px-3 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-colors shadow-sm">
+                                            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+                                        </a>
+                                        <a href="mailto:you@example.com"
+                                           class="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/30 bg-white px-3 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-colors shadow-sm">
+                                            <i data-lucide="mail" class="w-4 h-4"></i> Email
+                                        </a>
+                                        <a href="cv.pdf" target="_blank" rel="noopener noreferrer"
+                                           class="inline-flex items-center justify-center gap-2 rounded-lg border border-gold bg-gold px-3 py-2 text-sm font-semibold text-navy hover:bg-[#C8925C] transition-colors shadow-sm">
+                                            <i data-lucide="file-text" class="w-4 h-4"></i> CV
+                                        </a>
+                                    </div>
+                                </aside>
+
+                                <div>
+                                    <div class="flex items-center justify-center md:justify-start gap-4 mb-8">
+                                        <h2 class="section-heading text-3xl sm:text-4xl text-navy">About Me</h2>
+                                    </div>
+                                    <!-- ✏️ CHANGE: write about yourself -->
+                                    <div class="space-y-4 text-lg text-charcoal">
+                                        <p>I’m a second-year PhD student at Your University, where I also completed my Bachelor’s degree in Computer Science. Advised by <a href="#" class="text-navy underline decoration-gold decoration-2 underline-offset-2 hover:text-golddeep font-semibold">Dr. Advisor Name</a>, my research sits at the intersection of computer systems and machine learning. I am interested in building systems that are faster, more efficient, and able to adapt to the workloads they run.</p>
+                                        <p>This is sample text to show how two paragraphs look on the page. Use this space to describe your main project, a result you are proud of, and the bigger goal behind your work. Two short paragraphs is a good length — enough for a visitor to understand what you do in under a minute.</p>
+                                    </div>
+                                    <div class="mt-8 pt-6 border-t border-slate-200">
+                                        <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">Research Interests</p>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="tag-chip">Machine Learning Systems</span>
+                                            <span class="tag-chip">Computer Architecture</span>
+                                            <span class="tag-chip">Efficient AI</span>
+                                            <span class="tag-chip">Hardware Accelerators</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= PUBLICATIONS ================= -->
+                    <!-- Tip: no papers yet? Rename the heading to "Projects" and list projects in the same cards. -->
+                    <section id="publications">
+                        <div class="glass-panel p-8 md:p-12">
+                            <h2 class="section-heading text-3xl sm:text-4xl text-navy mb-12">Publications</h2>
+                            <div class="max-w-4xl space-y-6">
+                                <!-- ✏️ Copy one card block (from <div class="p-6 ...> to its </div>) to add another paper -->
+                                <div class="p-6 rounded-xl bg-alabaster border border-slate-200 hover:shadow-lg hover:border-gold transition-all duration-300">
+                                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                                        <span class="venue-badge">CONFERENCE 2026</span>
+                                        <a href="#" class="text-navy hover:text-golddeep hover:underline font-semibold text-sm">Paper &rarr;</a>
+                                    </div>
+                                    <h3 class="text-xl text-navy">Title of Your First Paper: A Short Subtitle That Explains the Idea</h3>
+                                    <p class="mt-2 text-charcoal/80"><span class="font-semibold">Your Name</span>, Co-author One &amp; Advisor Name</p>
+                                </div>
+                                <div class="p-6 rounded-xl bg-alabaster border border-slate-200 hover:shadow-lg hover:border-gold transition-all duration-300">
+                                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                                        <span class="venue-badge">JOURNAL 2025</span>
+                                        <a href="#" class="text-navy hover:text-golddeep hover:underline font-semibold text-sm">Paper &rarr;</a>
+                                    </div>
+                                    <h3 class="text-xl text-navy">Title of Your Second Paper Goes Here</h3>
+                                    <p class="mt-2 text-charcoal/80"><span class="font-semibold">Your Name</span> &amp; Advisor Name</p>
+                                </div>
+                                <div class="p-6 rounded-xl bg-alabaster border border-slate-200 hover:shadow-lg hover:border-gold transition-all duration-300">
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span class="venue-badge">WORKSHOP 2025</span>
+                                    </div>
+                                    <h3 class="text-xl text-navy">A Paper Without a PDF Link Looks Like This</h3>
+                                    <p class="mt-2 text-charcoal/80">Co-author One, <span class="font-semibold">Your Name</span> &amp; Advisor Name</p>
+                                </div>
+                                <div class="p-6 rounded-xl bg-alabaster border border-slate-200 hover:shadow-lg hover:border-gold transition-all duration-300">
+                                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                                        <span class="venue-badge">POSTER @ CONFERENCE 2024</span>
+                                        <a href="#" class="text-navy hover:text-golddeep hover:underline font-semibold text-sm">Paper &rarr;</a>
+                                        <a href="#" class="text-navy hover:text-golddeep hover:underline font-semibold text-sm">Poster &rarr;</a>
+                                    </div>
+                                    <h3 class="text-xl text-navy">An Entry With Both a Paper and a Poster Link</h3>
+                                    <p class="mt-2 text-charcoal/80"><span class="font-semibold">Your Name</span> &amp; Advisor Name</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= ARXIV ================= -->
+                    <section id="arxiv">
+                        <div class="glass-panel p-8 md:p-12">
+                            <h2 class="section-heading text-3xl sm:text-4xl text-navy mb-12">arXiv</h2>
+                            <div class="max-w-4xl space-y-6">
+                                <div class="p-6 rounded-xl bg-alabaster border border-slate-200 hover:shadow-lg hover:border-gold transition-all duration-300">
+                                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                                        <span class="venue-badge">arXiv 2026</span>
+                                        <a href="#" class="text-navy hover:text-golddeep hover:underline font-semibold text-sm">Paper &rarr;</a>
+                                        <a href="#" class="text-navy hover:text-golddeep hover:underline font-semibold text-sm">arXiv &rarr;</a>
+                                    </div>
+                                    <h3 class="text-xl text-navy">Title of Your Preprint: What It Does and Why It Matters</h3>
+                                    <p class="mt-2 text-charcoal/80"><span class="font-semibold">Your Name</span> &amp; Advisor Name</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= EXPERIENCE ================= -->
+                    <section id="experience">
+                        <div class="glass-panel p-8 md:p-12">
+                            <h2 class="section-heading text-3xl sm:text-4xl text-navy mb-12">Experience</h2>
+                            <div class="max-w-xl relative pl-10 space-y-12">
+                                <!-- ✏️ Each "timeline-item" block is one job. Newest first. -->
+                                <div class="timeline-item relative">
+                                    <div class="timeline-dot"></div>
+                                    <p class="text-base font-semibold text-golddeep">Jan. 2025 &ndash; Present</p>
+                                    <h3 class="text-xl text-navy mt-1">Research Lab Name, Your University</h3>
+                                    <p class="text-slate-500">Graduate Research Assistant</p>
+                                </div>
+                                <div class="timeline-item relative">
+                                    <div class="timeline-dot"></div>
+                                    <p class="text-base font-semibold text-golddeep">Summer 2025</p>
+                                    <h3 class="text-xl text-navy mt-1">Company Name</h3>
+                                    <p class="text-slate-500">Software Engineering Intern</p>
+                                </div>
+                                <div class="timeline-item relative">
+                                    <div class="timeline-dot"></div>
+                                    <p class="text-base font-semibold text-golddeep">Summer 2024</p>
+                                    <h3 class="text-xl text-navy mt-1">Another Company</h3>
+                                    <p class="text-slate-500">Data Science Intern</p>
+                                </div>
+                                <div class="timeline-item relative">
+                                    <div class="timeline-dot"></div>
+                                    <p class="text-base font-semibold text-golddeep">Aug. 2021 &ndash; May 2023</p>
+                                    <h3 class="text-xl text-navy mt-1">Undergraduate Lab Name, Your University</h3>
+                                    <p class="text-slate-500">Undergraduate Research Assistant</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= EDUCATION ================= -->
+                    <section id="education">
+                        <div class="glass-panel p-8 md:p-12">
+                            <h2 class="section-heading text-3xl sm:text-4xl text-navy mb-12">Education</h2>
+                            <div class="max-w-3xl space-y-8">
+                                <div class="flex items-start">
+                                    <i data-lucide="graduation-cap" class="text-gold mt-1 mr-4 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-base font-semibold text-golddeep">2024 &ndash; Present</p>
+                                        <h3 class="text-xl text-navy">Ph.D. in Computer Science</h3>
+                                        <p class="text-slate-500">Your University, City</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="graduation-cap" class="text-gold mt-1 mr-4 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-base font-semibold text-golddeep">2023 &ndash; 2024</p>
+                                        <h3 class="text-xl text-navy">M.S. in Computer Science</h3>
+                                        <p class="text-slate-500">Your University, City</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="graduation-cap" class="text-gold mt-1 mr-4 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-base font-semibold text-golddeep">2019 &ndash; 2023</p>
+                                        <h3 class="text-xl text-navy">B.Tech. in Computer Science</h3>
+                                        <p class="text-slate-500">Your College, City</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= AWARDS ================= -->
+                    <section id="awards">
+                        <div class="glass-panel p-8 md:p-12">
+                            <h2 class="section-heading text-3xl sm:text-4xl text-navy mb-12">Awards</h2>
+                            <div class="max-w-xl space-y-8">
+                                <div class="flex items-start">
+                                    <i data-lucide="award" class="text-gold mt-1 mr-4 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-base font-semibold text-golddeep">2026</p>
+                                        <h3 class="text-xl text-navy inline-flex items-center gap-2">
+                                            Name of an Award With a Link
+                                            <a href="#" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 rounded-md p-1 hover:bg-white/60 transition-colors" aria-label="Open link">
+                                                <i data-lucide="external-link" class="w-5 h-5 text-navy"></i>
+                                            </a>
+                                        </h3>
+                                        <p class="text-slate-500">Presented by Organisation Name</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="award" class="text-gold mt-1 mr-4 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-base font-semibold text-golddeep">2025</p>
+                                        <h3 class="text-xl text-navy inline-flex items-center gap-2">
+                                            Certificate of Achievement
+                                            <a href="#" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 rounded-md p-1 hover:bg-white/60 transition-colors" aria-label="Open certificate PDF">
+                                                <i data-lucide="file-badge" class="w-5 h-5 text-navy"></i>
+                                            </a>
+                                        </h3>
+                                        <p class="text-slate-500">Presented by Your Department</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="award" class="text-gold mt-1 mr-4 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-base font-semibold text-golddeep">2022</p>
+                                        <h3 class="text-xl text-navy">Merit Scholarship</h3>
+                                        <p class="text-slate-500">Presented by Scholarship Fund Name</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= SERVICE ================= -->
+                    <section id="service">
+                        <div class="glass-panel p-8 md:p-12">
+                            <h2 class="section-heading text-3xl sm:text-4xl text-navy mb-12">Service</h2>
+                            <div class="max-w-4xl space-y-8">
+                                <div class="flex items-start">
+                                    <i data-lucide="check-circle" class="text-gold mt-1 mr-4 flex-shrink-0 w-5 h-5"></i>
+                                    <div>
+                                        <p class="text-base font-semibold text-golddeep mb-2">2026</p>
+                                        <p class="text-lg text-charcoal leading-relaxed">
+                                            Reviewer @ Conference A
+                                            <span class="text-gold mx-2 text-2xl leading-none align-middle" aria-hidden="true">&bull;</span>
+                                            Reviewer @ Conference B
+                                            <span class="text-gold mx-2 text-2xl leading-none align-middle" aria-hidden="true">&bull;</span>
+                                            Artifact Evaluation Committee @ Conference C
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="check-circle" class="text-gold mt-1 mr-4 flex-shrink-0 w-5 h-5"></i>
+                                    <div>
+                                        <p class="text-base font-semibold text-golddeep mb-2">2025</p>
+                                        <p class="text-lg text-charcoal leading-relaxed">
+                                            Student Volunteer @ Conference D
+                                            <span class="text-gold mx-2 text-2xl leading-none align-middle" aria-hidden="true">&bull;</span>
+                                            Journal Reviewer @ Journal Name
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= PHOTOS ================= -->
+                    <section id="photos">
+                        <div class="glass-panel p-8 md:p-12">
+                            <h2 class="section-heading text-3xl sm:text-4xl text-navy mb-4">📷</h2>
+                            <p class="text-slate-500 mb-10">In my free time, I love going on walks and catching sunsets. (Sample photos below — swap in your own.)</p>
+                            <!-- ✏️ CHANGE: put your photos in the images folder and update the file names here -->
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="gallery">
+                                <!-- The gallery tiles are built from this list. Add or remove names to change the photos. -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Pop-up photo viewer -->
+                    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm">
+                        <button id="lb-close" class="absolute top-5 right-5 text-white/80 hover:text-white transition-colors" aria-label="Close"><i data-lucide="x" class="w-8 h-8"></i></button>
+                        <button id="lb-prev" class="absolute left-4 text-white/70 hover:text-white transition-colors" aria-label="Previous"><i data-lucide="chevron-left" class="w-10 h-10"></i></button>
+                        <img id="lb-img" src="" alt="Photo" class="max-h-[90vh] max-w-[90vw] rounded-xl shadow-2xl object-contain">
+                        <button id="lb-next" class="absolute right-4 text-white/70 hover:text-white transition-colors" aria-label="Next"><i data-lucide="chevron-right" class="w-10 h-10"></i></button>
+                        <p id="lb-counter" class="absolute bottom-5 text-white/50 text-sm"></p>
+                    </div>
+
+                    <footer class="text-slate-500 py-8 text-center">
+                        <p>&copy; <span id="year"></span> Your Name. All Rights Reserved.</p>
+                    </footer>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+    {
+        // ✏️ CHANGE: list of photo files inside the "images" folder
+        const photos = [
+            'images/sample-photo-1.jpg', 'images/sample-photo-2.jpg', 'images/sample-photo-3.jpg',
+            'images/sample-photo-4.jpg', 'images/sample-photo-5.jpg', 'images/sample-photo-6.jpg',
+            'images/sample-photo-7.jpg', 'images/sample-photo-8.jpg', 'images/sample-photo-9.jpg'
+        ];
+
+        // Build the gallery tiles
+        const gallery = document.getElementById('gallery');
+        gallery.innerHTML = photos.map((src, i) => `
+            <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer aspect-video bg-slate-100" data-index="${i}">
+                <img src="${src}" alt="Photo ${i + 1}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
+                    <i data-lucide="expand" class="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-8 h-8 drop-shadow-lg"></i>
+                </div>
+            </div>`).join('');
+
+        if (window.lucide) lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        document.getElementById('mobile-menu-button').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        document.getElementById('close-menu-button').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+        // Smooth scroll for menu links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                mobileMenu.classList.add('hidden');
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+            });
+        });
+
+        // Highlight the side-nav item for the section on screen
+        const sectionIds = ['about','publications','arxiv','experience','education','awards','service','photos'];
+        const sideLinks = document.querySelectorAll('aside nav .nav-link');
+        const onScroll = () => {
+            let current = sectionIds[0];
+            for (const id of sectionIds) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= 140) current = id;
+            }
+            sideLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Pop-up photo viewer
+        const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCount = document.getElementById('lb-counter');
+        let idx = 0;
+        const show = i => { idx = (i + photos.length) % photos.length; lbImg.src = photos[idx]; lbCount.textContent = (idx + 1) + ' / ' + photos.length; };
+        const open = i => { show(i); lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; };
+        const close = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; };
+        gallery.addEventListener('click', e => { const t = e.target.closest('.gallery-item'); if (t) open(+t.dataset.index); });
+        document.getElementById('lb-close').addEventListener('click', close);
+        document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); show(idx - 1); });
+        document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); show(idx + 1); });
+        lb.addEventListener('click', e => { if (e.target === lb) close(); });
+        document.addEventListener('keydown', e => {
+            if (lb.classList.contains('hidden')) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'ArrowLeft') show(idx - 1);
+            if (e.key === 'ArrowRight') show(idx + 1);
+        });
+    }
+    </script>
+</body>
+</html>
