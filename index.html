@@ -79,15 +79,18 @@
 <body class="bg-alabaster text-charcoal">
 
     <!-- ================= HEADER ================= -->
-    <header id="page-header">
-        <!-- ✏️ CHANGE: banner picture → replace images/sample-banner.jpg with your own wide photo -->
-        <div class="bg-cover bg-center" style="background-image: url('images/image-banner.jpeg'); height: 22rem;"></div>
-
-        <div class="bg-navy py-6 border-b-4 border-gold">
+    <!-- The banner photo fills the whole header and your name sits on top of it.
+         On computers the complete photo is shown; on phones the sides are trimmed a little so your name still fits. -->
+    <header id="page-header" class="relative mt-16 md:mt-0 border-b-4 border-gold">
+        <!-- ✏️ CHANGE: banner picture -->
+        <img src="images/image-banner.jpeg" alt="Banner photo of a sunset over the sea" class="w-full h-auto min-h-[15rem] max-h-[34rem] object-cover block">
+        <!-- soft dark shade at the bottom so your name is easy to read -->
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy/70 via-navy/25 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 pb-6">
             <div class="container mx-auto px-6">
                 <div class="text-center md:text-left">
-                    <h1 class="text-4xl md:text-5xl text-white">Dron Sankhala</h1>
-                    <p class="mt-1 text-xl md:text-2xl text-gold font-semibold">Ph.D. Student &mdash; University of South Florida, Tampa</p>
+                    <h1 class="text-4xl md:text-5xl text-white" style="text-shadow: 0 2px 12px rgba(0,0,0,0.45);">Dron Sankhala</h1>
+                    <p class="mt-1 text-xl md:text-2xl text-gold font-semibold" style="text-shadow: 0 1px 8px rgba(0,0,0,0.5);">Ph.D. Student &mdash; University of South Florida, Tampa</p>
                 </div>
             </div>
         </div>
